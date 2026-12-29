@@ -26,11 +26,50 @@ button:active{opacity:.8}
 .langs button{width:auto;margin:0;padding:8px 12px;font-size:14px;background:#151d32;border:1px solid #34415f}
 .langs button.on{background:#8b5cf6}
 footer{text-align:center;color:#77839c;padding:25px;font-size:12px}
+body{background:radial-gradient(circle at top,#1b1743 0,#0b1020 420px) no-repeat #0b1020}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header .icon{width:auto;margin:0;padding:8px 13px;font-size:22px;background:#151d32;border:1px solid #34415f}
+.card{box-shadow:0 8px 28px rgba(0,0,0,.3)}
+.card h2{margin-top:4px}
+button.ghost,#mic{background:#1d2742;border:1px solid #46557c}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9}
+.menu{position:fixed;top:0;bottom:0;inset-inline-start:0;width:84%;max-width:340px;overflow-y:auto;background:#121a2f;border-inline-end:1px solid #293653;padding:18px;z-index:10}
+[hidden]{display:none!important}
+.menu h3{color:#a78bfa;font-size:14px;margin:26px 0 8px}
+.menu .old{display:block;text-align:start;font-weight:normal;font-size:14px;margin-top:8px;padding:12px;background:#0d1426;border:1px solid #293653;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row{display:flex;align-items:center;gap:10px;margin:14px 0 0;color:#cbd5e1}
+.row input[type=checkbox]{width:22px;height:22px;accent-color:#8b5cf6}
+input[type=range]{width:100%;accent-color:#8b5cf6}
+#result{font-size:var(--size,16px)}
+.menu p{font-size:13px}
+/* theme */
+:root{--grad:linear-gradient(135deg,#7c3aed,#a855f7 55%,#ec4899)}
+html{background:#090c1a}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(circle at 85% -5%,rgba(168,85,247,.35),transparent 340px),radial-gradient(circle at 0 220px,rgba(236,72,153,.16),transparent 300px) #090c1a;min-height:100vh}
+header{border-bottom:1px solid rgba(255,255,255,.08)}
+.bar{direction:ltr}
+.logo{font-size:23px;letter-spacing:.5px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo span{color:#fff}
+.langs{justify-content:center;flex-wrap:nowrap;gap:6px}
+.langs button{flex:1;padding:9px 4px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+main{padding-top:22px}
+.tag{display:inline-block;padding:7px 14px;border-radius:999px;background:rgba(168,85,247,.14);border:1px solid rgba(168,85,247,.4);color:#d8b4fe;font-weight:bold}
+h1{font-size:32px;margin:18px 0 10px;background:linear-gradient(90deg,#fff,#d8b4fe);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:linear-gradient(180deg,rgba(32,40,70,.85),rgba(18,24,46,.9));border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:20px}
+select,textarea{border-radius:14px;background:#0b1022;border:1px solid rgba(255,255,255,.12);font-family:inherit;font-size:16px}
+select:focus,textarea:focus{outline:2px solid #a855f7;border-color:transparent}
+button{font-family:inherit;border-radius:14px;cursor:pointer;transition:transform .12s}
+button:active{transform:scale(.97)}
+button:not(.ghost):not(.icon):not(.old):not(#mic):not([data-l]),.langs button.on{background:var(--grad);border-color:transparent;box-shadow:0 6px 18px rgba(168,85,247,.35)}
+#result{background:#0b1022;border-radius:14px;padding:16px;border:1px solid rgba(255,255,255,.07);min-height:70px}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">ZUNQERIVA <span>AI</span></div>
+<div class="bar">
+<button type="button" class="icon" id="open" aria-label="Menu">☰</button>
+<div class="logo" dir="ltr">ZUNQERIVA <span>AI</span></div>
+</div>
 <div class="langs">
 <button data-l="en">English</button>
 <button data-l="ary">الدارجة</button>
@@ -38,6 +77,22 @@ footer{text-align:center;color:#77839c;padding:25px;font-size:12px}
 <button data-l="fr">Français</button>
 </div>
 </header>
+<div class="shade" id="shade" hidden></div>
+<aside class="menu" id="menu" hidden>
+<button type="button" class="ghost" id="close" data-t="close">Close</button>
+<button type="button" id="new" data-t="newQ">New question</button>
+<h3 data-t="history">History</h3>
+<div id="history"></div>
+<h3 data-t="settings">Settings</h3>
+<label class="row"><input type="checkbox" id="autoRead"><span data-t="autoRead"></span></label>
+<label for="speed" data-t="speed">Voice speed</label>
+<input type="range" id="speed" min="0.6" max="1.4" step="0.1">
+<label for="size" data-t="size">Text size</label>
+<input type="range" id="size" min="14" max="24" step="1">
+<button type="button" class="ghost" id="clear" data-t="clear">Clear history</button>
+<h3 data-t="about">About</h3>
+<p data-t="aboutText"></p>
+</aside>
 <main>
 <div class="tag" data-t="tag">YOUR PERSONAL AI CREATIVE STUDIO</div>
 <h1 data-t="title">Turn your ideas into something amazing.</h1>
@@ -72,12 +127,12 @@ footer{text-align:center;color:#77839c;padding:25px;font-size:12px}
 <footer data-t="footer">© 2026 ZUNQERIVA AI — Create Without Limits</footer>
 
 <script>
-const K=['tag','title','intro','assistant','toolLabel','social','video','product','business','translation','ideaLabel','placeholder','create','yourResult','empty','copy','footer','needIdea','tool','idea','preview','copied','manual','loading','fail','mic','listening','speak','micFail','voiceFail','ask'];
+const K=['tag','title','intro','assistant','toolLabel','social','video','product','business','translation','ideaLabel','placeholder','create','yourResult','empty','copy','footer','needIdea','tool','idea','preview','copied','manual','loading','fail','mic','listening','speak','micFail','voiceFail','ask','close','newQ','history','noHistory','settings','autoRead','speed','size','clear','confirmClear','about','aboutText'];
 const T={
-ary:['ستوديو الإبداع الخاص بيك بالذكاء الاصطناعي','حوّل الأفكار ديالك لشي حاجة زوينة.','صاوب المحتوى، طوّر الأفكار ووجّد المشروع الجاي مع ZUNQERIVA AI.','المساعد الإبداعي','ختار الأداة','محتوى السوشيال ميديا','سيناريو ديال فيديو','وصف ديال منتوج','أفكار ديال المشاريع','الترجمة','وصف الفكرة ديالك','كتب الفكرة ديالك هنا...','صاوب ليا المحتوى ✨','النتيجة ديالك','المحتوى ديالك غيبان هنا.','كوبي النتيجة','© 2026 ZUNQERIVA AI — صاوب بلا حدود','كتب الفكرة ديالك هي الأولى.','الأداة','الفكرة','هادي غير نسخة تجريبية. الذكاء الاصطناعي مازال ما مربوطش.','تكوبات!','ختار النص وكوبيه بيدك.','كنصاوب ليك المحتوى...','وقع مشكل. عاود جرب من بعد.','🎤 هضر','🔴 كنسمعك... ضغط باش توقف','🔊 سمع الجواب','الميكرو ما خدامش. سمح للمتصفح يستعمل الميكرو، ولا كتب الفكرة.','الصوت ما متوفرش ف هاد التيليفون.','سولني'],
-ar:['استوديو الإبداع الخاص بك بالذكاء الاصطناعي','حوّل أفكارك إلى شيء رائع.','أنشئ المحتوى، طوّر الأفكار وحضّر مشروعك القادم مع ZUNQERIVA AI.','المساعد الإبداعي','اختر الأداة','محتوى مواقع التواصل','سيناريو فيديو','وصف منتج','أفكار مشاريع','الترجمة','صف فكرتك','اكتب فكرتك هنا...','أنشئ المحتوى ✨','النتيجة','سيظهر المحتوى هنا.','نسخ النتيجة','© 2026 ZUNQERIVA AI — أبدع بلا حدود','اكتب فكرتك أولاً.','الأداة','الفكرة','هذه نسخة تجريبية. الذكاء الاصطناعي غير مربوط بعد.','تم النسخ!','حدد النص وانسخه يدوياً.','جارٍ إنشاء المحتوى...','حدث خطأ. حاول مرة أخرى لاحقاً.','🎤 تحدّث','🔴 أستمع إليك... اضغط للإيقاف','🔊 استمع للجواب','تعذر استخدام الميكروفون. اسمح للمتصفح باستعماله أو اكتب فكرتك.','الصوت غير متوفر على هذا الجهاز.','اسألني'],
-en:['YOUR PERSONAL AI CREATIVE STUDIO','Turn your ideas into something amazing.','Create content, develop ideas and prepare your next project with ZUNQERIVA AI.','Creative Assistant','Choose your tool','Social Media Content','Video Script','Product Description','Business Ideas','Translation','Describe your idea','Write your idea here...','Create My Content ✨','Your Result','Your generated content will appear here.','Copy Result','© 2026 ZUNQERIVA AI — Create Without Limits','Please enter your idea first.','Tool','Idea','This is a preview. The AI is not connected yet.','Copied!','Please select and copy the result.','Creating your content...','Something went wrong. Please try again later.','🎤 Speak','🔴 Listening... tap to stop','🔊 Listen','The microphone is not working. Allow microphone access or type your idea.','Voice is not available on this device.','Ask me'],
-fr:['VOTRE STUDIO CRÉATIF IA','Transformez vos idées en quelque chose de génial.','Créez du contenu, développez des idées et préparez votre prochain projet avec ZUNQERIVA AI.','Assistant créatif','Choisissez votre outil','Contenu réseaux sociaux','Script vidéo','Description de produit','Idées de business','Traduction','Décrivez votre idée','Écrivez votre idée ici...','Créer mon contenu ✨','Votre résultat','Votre contenu apparaîtra ici.','Copier le résultat','© 2026 ZUNQERIVA AI — Créez sans limites','Écrivez d\'abord votre idée.','Outil','Idée','Ceci est un aperçu. L\'IA n\'est pas encore connectée.','Copié !','Sélectionnez et copiez le texte.','Création en cours...','Un problème est survenu. Réessayez plus tard.','🎤 Parler','🔴 Je vous écoute... touchez pour arrêter','🔊 Écouter','Le micro ne fonctionne pas. Autorisez le micro ou écrivez votre idée.','La voix n\'est pas disponible sur cet appareil.','Posez une question']
+ary:['ستوديو الإبداع الخاص بيك بالذكاء الاصطناعي','حوّل الأفكار ديالك لشي حاجة زوينة.','صاوب المحتوى، طوّر الأفكار ووجّد المشروع الجاي مع ZUNQERIVA AI.','المساعد الإبداعي','ختار الأداة','محتوى السوشيال ميديا','سيناريو ديال فيديو','وصف ديال منتوج','أفكار ديال المشاريع','الترجمة','وصف الفكرة ديالك','كتب الفكرة ديالك هنا...','صاوب ليا المحتوى ✨','النتيجة ديالك','المحتوى ديالك غيبان هنا.','كوبي النتيجة','© 2026 ZUNQERIVA AI — صاوب بلا حدود','كتب الفكرة ديالك هي الأولى.','الأداة','الفكرة','هادي غير نسخة تجريبية. الذكاء الاصطناعي مازال ما مربوطش.','تكوبات!','ختار النص وكوبيه بيدك.','كنصاوب ليك المحتوى...','وقع مشكل. عاود جرب من بعد.','🎤 هضر','🔴 كنسمعك... ضغط باش توقف','🔊 سمع الجواب','الميكرو ما خدامش. سمح للمتصفح يستعمل الميكرو، ولا كتب الفكرة.','الصوت ما متوفرش ف هاد التيليفون.','سولني','✕ سد','➕ سؤال جديد','🕘 السجل','مازال ما كاين والو.','⚙️ الإعدادات','يقرا الجواب بوحدو من بعد ما نهضر','سرعة الصوت','كبر الكتابة ديال الجواب','🗑️ مسح السجل','واش بغيتي تمسح السجل كامل؟','ℹ️ على التطبيق','السجل كيتحفظ غير ف هاد التيليفون. الأسئلة كتتصيفط لخدمة الذكاء الاصطناعي ديال Cloudflare، والهضرة كيعالجها المتصفح. ما تكتبش معلومات سرية. الذكاء الاصطناعي يقدر يغلط.'],
+ar:['استوديو الإبداع الخاص بك بالذكاء الاصطناعي','حوّل أفكارك إلى شيء رائع.','أنشئ المحتوى، طوّر الأفكار وحضّر مشروعك القادم مع ZUNQERIVA AI.','المساعد الإبداعي','اختر الأداة','محتوى مواقع التواصل','سيناريو فيديو','وصف منتج','أفكار مشاريع','الترجمة','صف فكرتك','اكتب فكرتك هنا...','أنشئ المحتوى ✨','النتيجة','سيظهر المحتوى هنا.','نسخ النتيجة','© 2026 ZUNQERIVA AI — أبدع بلا حدود','اكتب فكرتك أولاً.','الأداة','الفكرة','هذه نسخة تجريبية. الذكاء الاصطناعي غير مربوط بعد.','تم النسخ!','حدد النص وانسخه يدوياً.','جارٍ إنشاء المحتوى...','حدث خطأ. حاول مرة أخرى لاحقاً.','🎤 تحدّث','🔴 أستمع إليك... اضغط للإيقاف','🔊 استمع للجواب','تعذر استخدام الميكروفون. اسمح للمتصفح باستعماله أو اكتب فكرتك.','الصوت غير متوفر على هذا الجهاز.','اسألني','✕ إغلاق','➕ سؤال جديد','🕘 السجل','لا يوجد شيء بعد.','⚙️ الإعدادات','قراءة الجواب تلقائياً بعد التحدث','سرعة الصوت','حجم خط الجواب','🗑️ مسح السجل','هل تريد مسح السجل كله؟','ℹ️ حول التطبيق','يُحفظ السجل على هذا الهاتف فقط. تُرسل الأسئلة إلى خدمة الذكاء الاصطناعي من Cloudflare، ويعالج المتصفح الصوت. لا تكتب معلومات سرية. قد يخطئ الذكاء الاصطناعي.'],
+en:['YOUR PERSONAL AI CREATIVE STUDIO','Turn your ideas into something amazing.','Create content, develop ideas and prepare your next project with ZUNQERIVA AI.','Creative Assistant','Choose your tool','Social Media Content','Video Script','Product Description','Business Ideas','Translation','Describe your idea','Write your idea here...','Create My Content ✨','Your Result','Your generated content will appear here.','Copy Result','© 2026 ZUNQERIVA AI — Create Without Limits','Please enter your idea first.','Tool','Idea','This is a preview. The AI is not connected yet.','Copied!','Please select and copy the result.','Creating your content...','Something went wrong. Please try again later.','🎤 Speak','🔴 Listening... tap to stop','🔊 Listen','The microphone is not working. Allow microphone access or type your idea.','Voice is not available on this device.','Ask me','✕ Close','➕ New question','🕘 History','Nothing here yet.','⚙️ Settings','Read the answer aloud after I speak','Voice speed','Answer text size','🗑️ Clear history','Delete all history?','ℹ️ About','History is saved on this phone only. Questions are sent to Cloudflare AI, and your browser processes the voice. Do not enter secret information. AI can make mistakes.'],
+fr:['VOTRE STUDIO CRÉATIF IA','Transformez vos idées en quelque chose de génial.','Créez du contenu, développez des idées et préparez votre prochain projet avec ZUNQERIVA AI.','Assistant créatif','Choisissez votre outil','Contenu réseaux sociaux','Script vidéo','Description de produit','Idées de business','Traduction','Décrivez votre idée','Écrivez votre idée ici...','Créer mon contenu ✨','Votre résultat','Votre contenu apparaîtra ici.','Copier le résultat','© 2026 ZUNQERIVA AI — Créez sans limites','Écrivez d\'abord votre idée.','Outil','Idée','Ceci est un aperçu. L\'IA n\'est pas encore connectée.','Copié !','Sélectionnez et copiez le texte.','Création en cours...','Un problème est survenu. Réessayez plus tard.','🎤 Parler','🔴 Je vous écoute... touchez pour arrêter','🔊 Écouter','Le micro ne fonctionne pas. Autorisez le micro ou écrivez votre idée.','La voix n\'est pas disponible sur cet appareil.','Posez une question','✕ Fermer','➕ Nouvelle question','🕘 Historique','Rien pour le moment.','⚙️ Réglages','Lire la réponse après que j’ai parlé','Vitesse de la voix','Taille du texte de la réponse','🗑️ Effacer l’historique','Effacer tout l’historique ?','ℹ️ À propos','L’historique reste sur ce téléphone. Les questions sont envoyées à l’IA de Cloudflare et le navigateur traite la voix. N’écrivez pas d’informations secrètes. L’IA peut se tromper.']
 };
 let lang='en';
 const $=id=>document.getElementById(id);
@@ -108,6 +163,7 @@ const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json
 const d=await r.json();
 if(!r.ok||!d.text)throw new Error();
 output=d.text;state='done';
+remember({q:idea,a:output,tool:$('tool').value});
 }catch(e){state='fail';}
 busy=false;show();
 }
@@ -124,7 +180,7 @@ let heard=false,failed=false;
 r.lang=VOICE[lang];r.interimResults=true;
 r.onresult=e=>{const said=Array.from(e.results).map(x=>x[0].transcript).join('');$('prompt').value=(before+' '+said).trim();heard=!!said.trim();};
 r.onerror=e=>{failed=true;if(e.error!=='aborted'&&e.error!=='no-speech')alert(t('micFail'));};
-r.onend=async()=>{rec=null;micLabel();if(heard&&!failed&&!busy){await generate();speak();}};
+r.onend=async()=>{rec=null;micLabel();if(heard&&!failed&&!busy){await generate();if($('autoRead').checked)speak();}};
 if(window.speechSynthesis)window.speechSynthesis.cancel();
 try{r.start();rec=r;}catch(e){alert(t('micFail'));}
 micLabel();
@@ -136,21 +192,49 @@ if(s.speaking){s.cancel();return;}
 if(state!=='done')return;
 const u=new SpeechSynthesisUtterance(output);
 u.lang=VOICE[lang];
+u.rate=Number($('speed').value)||1;
 const v=s.getVoices().find(x=>x.lang.toLowerCase().startsWith(u.lang.slice(0,2)));
 if(v)u.voice=v;
 u.onerror=e=>{if(e.error!=='canceled'&&e.error!=='interrupted')alert(t('voiceFail'));};
 s.speak(u);
 }
+function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v===null?d:v;}catch(e){return d;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+let past=load('history',[]);
+if(!Array.isArray(past))past=[];
+function remember(x){past=[x,...past].slice(0,20);save('history',past);drawHistory();}
+function drawHistory(){
+const box=$('history');box.textContent='';
+if(!past.length){box.textContent=t('noHistory');return;}
+past.forEach(x=>{
+const b=document.createElement('button');b.type='button';b.className='old';b.dir='auto';b.textContent=x.q;
+b.onclick=()=>{if(busy)return;$('prompt').value=x.q;$('tool').value=x.tool;output=x.a;state='done';show();menu(false);};
+box.appendChild(b);
+});
+}
+function menu(open){$('menu').hidden=!open;$('shade').hidden=!open;}
+$('open').onclick=()=>menu(true);
+$('close').onclick=$('shade').onclick=()=>menu(false);
+$('new').onclick=()=>{if(busy)return;$('prompt').value='';output='';state='empty';show();menu(false);if(window.speechSynthesis)window.speechSynthesis.cancel();};
+$('clear').onclick=()=>{if(confirm(t('confirmClear'))){past=[];save('history',past);drawHistory();}};
+$('autoRead').checked=load('autoRead',true)!==false;
+$('autoRead').onchange=()=>save('autoRead',$('autoRead').checked);
+$('speed').value=load('speed',1);
+$('speed').onchange=()=>save('speed',$('speed').value);
+function resize(){document.documentElement.style.setProperty('--size',$('size').value+'px');}
+$('size').value=load('size',16);resize();
+$('size').oninput=()=>{resize();save('size',$('size').value);};
 function copyResult(){
 const manual=()=>alert(t('manual'));
 if(navigator.clipboard){
 navigator.clipboard.writeText($('result').textContent).then(()=>alert(t('copied')),manual);
 }else{manual();}
 }
-document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{setLang(b.dataset.l);try{localStorage.setItem('userLang',lang);}catch(e){}});
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{setLang(b.dataset.l);drawHistory();try{localStorage.setItem('userLang',lang);}catch(e){}});
 let saved='en';
 try{saved=localStorage.getItem('userLang')||'en';}catch(e){}
 setLang(saved);
+drawHistory();
 </script>
 </body>
 </html>
