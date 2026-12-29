@@ -21,7 +21,7 @@ select,textarea{width:100%;padding:14px;border-radius:10px;background:#0d1426;co
 textarea{height:125px;resize:vertical}
 button{width:100%;padding:15px;background:#8b5cf6;color:white;border:0;border-radius:10px;font-size:16px;font-weight:bold;margin-top:18px}
 button:active{opacity:.8}
-#result{white-space:pre-wrap;overflow-wrap:anywhere;color:#e5e7eb;line-height:1.6}
+#result{white-space:pre-wrap;unicode-bidi:plaintext;overflow-wrap:anywhere;color:#e5e7eb;line-height:1.6}
 .langs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .langs button{width:auto;margin:0;padding:8px 12px;font-size:14px;background:#151d32;border:1px solid #34415f}
 .langs button.on{background:#8b5cf6}
@@ -62,21 +62,21 @@ footer{text-align:center;color:#77839c;padding:25px;font-size:12px}
 
 <div class="card">
 <h2 data-t="yourResult">Your Result</h2>
-<p id="result">Your generated content will appear here.</p>
+<p id="result" dir="auto">Your generated content will appear here.</p>
 <button onclick="copyResult()" data-t="copy">Copy Result</button>
 </div>
 </main>
 <footer data-t="footer">© 2026 ZUNQERIVA AI — Create Without Limits</footer>
 
 <script>
-const K=['tag','title','intro','assistant','toolLabel','social','video','product','business','translation','ideaLabel','placeholder','create','yourResult','empty','copy','footer','needIdea','tool','idea','preview','copied','manual'];
+const K=['tag','title','intro','assistant','toolLabel','social','video','product','business','translation','ideaLabel','placeholder','create','yourResult','empty','copy','footer','needIdea','tool','idea','preview','copied','manual','loading','fail'];
 const T={
-ary:['ستوديو الإبداع الخاص بيك بالذكاء الاصطناعي','حوّل الأفكار ديالك لشي حاجة زوينة.','صاوب المحتوى، طوّر الأفكار ووجّد المشروع الجاي مع ZUNQERIVA AI.','المساعد الإبداعي','ختار الأداة','محتوى السوشيال ميديا','سيناريو ديال فيديو','وصف ديال منتوج','أفكار ديال المشاريع','الترجمة','وصف الفكرة ديالك','كتب الفكرة ديالك هنا...','صاوب ليا المحتوى ✨','النتيجة ديالك','المحتوى ديالك غيبان هنا.','كوبي النتيجة','© 2026 ZUNQERIVA AI — صاوب بلا حدود','كتب الفكرة ديالك هي الأولى.','الأداة','الفكرة','هادي غير نسخة تجريبية. الذكاء الاصطناعي مازال ما مربوطش.','تكوبات!','ختار النص وكوبيه بيدك.'],
-ar:['استوديو الإبداع الخاص بك بالذكاء الاصطناعي','حوّل أفكارك إلى شيء رائع.','أنشئ المحتوى، طوّر الأفكار وحضّر مشروعك القادم مع ZUNQERIVA AI.','المساعد الإبداعي','اختر الأداة','محتوى مواقع التواصل','سيناريو فيديو','وصف منتج','أفكار مشاريع','الترجمة','صف فكرتك','اكتب فكرتك هنا...','أنشئ المحتوى ✨','النتيجة','سيظهر المحتوى هنا.','نسخ النتيجة','© 2026 ZUNQERIVA AI — أبدع بلا حدود','اكتب فكرتك أولاً.','الأداة','الفكرة','هذه نسخة تجريبية. الذكاء الاصطناعي غير مربوط بعد.','تم النسخ!','حدد النص وانسخه يدوياً.'],
-en:['YOUR PERSONAL AI CREATIVE STUDIO','Turn your ideas into something amazing.','Create content, develop ideas and prepare your next project with ZUNQERIVA AI.','Creative Assistant','Choose your tool','Social Media Content','Video Script','Product Description','Business Ideas','Translation','Describe your idea','Write your idea here...','Create My Content ✨','Your Result','Your generated content will appear here.','Copy Result','© 2026 ZUNQERIVA AI — Create Without Limits','Please enter your idea first.','Tool','Idea','This is a preview. The AI is not connected yet.','Copied!','Please select and copy the result.'],
-fr:['VOTRE STUDIO CRÉATIF IA','Transformez vos idées en quelque chose de génial.','Créez du contenu, développez des idées et préparez votre prochain projet avec ZUNQERIVA AI.','Assistant créatif','Choisissez votre outil','Contenu réseaux sociaux','Script vidéo','Description de produit','Idées de business','Traduction','Décrivez votre idée','Écrivez votre idée ici...','Créer mon contenu ✨','Votre résultat','Votre contenu apparaîtra ici.','Copier le résultat','© 2026 ZUNQERIVA AI — Créez sans limites','Écrivez d\'abord votre idée.','Outil','Idée','Ceci est un aperçu. L\'IA n\'est pas encore connectée.','Copié !','Sélectionnez et copiez le texte.']
+ary:['ستوديو الإبداع الخاص بيك بالذكاء الاصطناعي','حوّل الأفكار ديالك لشي حاجة زوينة.','صاوب المحتوى، طوّر الأفكار ووجّد المشروع الجاي مع ZUNQERIVA AI.','المساعد الإبداعي','ختار الأداة','محتوى السوشيال ميديا','سيناريو ديال فيديو','وصف ديال منتوج','أفكار ديال المشاريع','الترجمة','وصف الفكرة ديالك','كتب الفكرة ديالك هنا...','صاوب ليا المحتوى ✨','النتيجة ديالك','المحتوى ديالك غيبان هنا.','كوبي النتيجة','© 2026 ZUNQERIVA AI — صاوب بلا حدود','كتب الفكرة ديالك هي الأولى.','الأداة','الفكرة','هادي غير نسخة تجريبية. الذكاء الاصطناعي مازال ما مربوطش.','تكوبات!','ختار النص وكوبيه بيدك.','كنصاوب ليك المحتوى...','وقع مشكل. عاود جرب من بعد.'],
+ar:['استوديو الإبداع الخاص بك بالذكاء الاصطناعي','حوّل أفكارك إلى شيء رائع.','أنشئ المحتوى، طوّر الأفكار وحضّر مشروعك القادم مع ZUNQERIVA AI.','المساعد الإبداعي','اختر الأداة','محتوى مواقع التواصل','سيناريو فيديو','وصف منتج','أفكار مشاريع','الترجمة','صف فكرتك','اكتب فكرتك هنا...','أنشئ المحتوى ✨','النتيجة','سيظهر المحتوى هنا.','نسخ النتيجة','© 2026 ZUNQERIVA AI — أبدع بلا حدود','اكتب فكرتك أولاً.','الأداة','الفكرة','هذه نسخة تجريبية. الذكاء الاصطناعي غير مربوط بعد.','تم النسخ!','حدد النص وانسخه يدوياً.','جارٍ إنشاء المحتوى...','حدث خطأ. حاول مرة أخرى لاحقاً.'],
+en:['YOUR PERSONAL AI CREATIVE STUDIO','Turn your ideas into something amazing.','Create content, develop ideas and prepare your next project with ZUNQERIVA AI.','Creative Assistant','Choose your tool','Social Media Content','Video Script','Product Description','Business Ideas','Translation','Describe your idea','Write your idea here...','Create My Content ✨','Your Result','Your generated content will appear here.','Copy Result','© 2026 ZUNQERIVA AI — Create Without Limits','Please enter your idea first.','Tool','Idea','This is a preview. The AI is not connected yet.','Copied!','Please select and copy the result.','Creating your content...','Something went wrong. Please try again later.'],
+fr:['VOTRE STUDIO CRÉATIF IA','Transformez vos idées en quelque chose de génial.','Créez du contenu, développez des idées et préparez votre prochain projet avec ZUNQERIVA AI.','Assistant créatif','Choisissez votre outil','Contenu réseaux sociaux','Script vidéo','Description de produit','Idées de business','Traduction','Décrivez votre idée','Écrivez votre idée ici...','Créer mon contenu ✨','Votre résultat','Votre contenu apparaîtra ici.','Copier le résultat','© 2026 ZUNQERIVA AI — Créez sans limites','Écrivez d\'abord votre idée.','Outil','Idée','Ceci est un aperçu. L\'IA n\'est pas encore connectée.','Copié !','Sélectionnez et copiez le texte.','Création en cours...','Un problème est survenu. Réessayez plus tard.']
 };
-let lang='en', filled=false;
+let lang='en';
 const $=id=>document.getElementById(id);
 const t=k=>T[lang][K.indexOf(k)];
 function setLang(l){
@@ -87,13 +87,23 @@ document.documentElement.dir=rtl?'rtl':'ltr';
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
 $('prompt').placeholder=t('placeholder');
 document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
-if(filled){generate();}else{$('result').textContent=t('empty');}
+show();
 }
-function generate(){
+const API='https://zunqeriva-api.hassmus50.workers.dev';
+let state='empty', output='', busy=false;
+function show(){$('result').textContent=state==='done'?output:t(state);}
+async function generate(){
+if(busy)return;
 const idea=$('prompt').value.trim();
-const tool=$('tool').value;
-filled=!!idea;
-$('result').textContent=idea?t('tool')+": "+t(tool)+"\n\n"+t('idea')+": "+idea+"\n\n"+t('preview'):t('needIdea');
+if(!idea){state='needIdea';show();return;}
+busy=true;state='loading';show();
+try{
+const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tool:$('tool').value,idea,lang})});
+const d=await r.json();
+if(!r.ok||!d.text)throw new Error();
+output=d.text;state='done';
+}catch(e){state='fail';}
+busy=false;show();
 }
 function copyResult(){
 const manual=()=>alert(t('manual'));
