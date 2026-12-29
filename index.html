@@ -47,6 +47,7 @@ footer{text-align:center;color:#77839c;padding:25px;font-size:12px}
 <h2 data-t="assistant">Creative Assistant</h2>
 <label for="tool" data-t="toolLabel">Choose your tool</label>
 <select id="tool">
+<option value="ask" data-t="ask">Ask me</option>
 <option value="social" data-t="social">Social Media Content</option>
 <option value="video" data-t="video">Video Script</option>
 <option value="product" data-t="product">Product Description</option>
@@ -71,12 +72,12 @@ footer{text-align:center;color:#77839c;padding:25px;font-size:12px}
 <footer data-t="footer">© 2026 ZUNQERIVA AI — Create Without Limits</footer>
 
 <script>
-const K=['tag','title','intro','assistant','toolLabel','social','video','product','business','translation','ideaLabel','placeholder','create','yourResult','empty','copy','footer','needIdea','tool','idea','preview','copied','manual','loading','fail','mic','listening','speak','micFail','voiceFail'];
+const K=['tag','title','intro','assistant','toolLabel','social','video','product','business','translation','ideaLabel','placeholder','create','yourResult','empty','copy','footer','needIdea','tool','idea','preview','copied','manual','loading','fail','mic','listening','speak','micFail','voiceFail','ask'];
 const T={
-ary:['ستوديو الإبداع الخاص بيك بالذكاء الاصطناعي','حوّل الأفكار ديالك لشي حاجة زوينة.','صاوب المحتوى، طوّر الأفكار ووجّد المشروع الجاي مع ZUNQERIVA AI.','المساعد الإبداعي','ختار الأداة','محتوى السوشيال ميديا','سيناريو ديال فيديو','وصف ديال منتوج','أفكار ديال المشاريع','الترجمة','وصف الفكرة ديالك','كتب الفكرة ديالك هنا...','صاوب ليا المحتوى ✨','النتيجة ديالك','المحتوى ديالك غيبان هنا.','كوبي النتيجة','© 2026 ZUNQERIVA AI — صاوب بلا حدود','كتب الفكرة ديالك هي الأولى.','الأداة','الفكرة','هادي غير نسخة تجريبية. الذكاء الاصطناعي مازال ما مربوطش.','تكوبات!','ختار النص وكوبيه بيدك.','كنصاوب ليك المحتوى...','وقع مشكل. عاود جرب من بعد.','🎤 هضر','🔴 كنسمعك... ضغط باش توقف','🔊 سمع الجواب','الميكرو ما خدامش. سمح للمتصفح يستعمل الميكرو، ولا كتب الفكرة.','الصوت ما متوفرش ف هاد التيليفون.'],
-ar:['استوديو الإبداع الخاص بك بالذكاء الاصطناعي','حوّل أفكارك إلى شيء رائع.','أنشئ المحتوى، طوّر الأفكار وحضّر مشروعك القادم مع ZUNQERIVA AI.','المساعد الإبداعي','اختر الأداة','محتوى مواقع التواصل','سيناريو فيديو','وصف منتج','أفكار مشاريع','الترجمة','صف فكرتك','اكتب فكرتك هنا...','أنشئ المحتوى ✨','النتيجة','سيظهر المحتوى هنا.','نسخ النتيجة','© 2026 ZUNQERIVA AI — أبدع بلا حدود','اكتب فكرتك أولاً.','الأداة','الفكرة','هذه نسخة تجريبية. الذكاء الاصطناعي غير مربوط بعد.','تم النسخ!','حدد النص وانسخه يدوياً.','جارٍ إنشاء المحتوى...','حدث خطأ. حاول مرة أخرى لاحقاً.','🎤 تحدّث','🔴 أستمع إليك... اضغط للإيقاف','🔊 استمع للجواب','تعذر استخدام الميكروفون. اسمح للمتصفح باستعماله أو اكتب فكرتك.','الصوت غير متوفر على هذا الجهاز.'],
-en:['YOUR PERSONAL AI CREATIVE STUDIO','Turn your ideas into something amazing.','Create content, develop ideas and prepare your next project with ZUNQERIVA AI.','Creative Assistant','Choose your tool','Social Media Content','Video Script','Product Description','Business Ideas','Translation','Describe your idea','Write your idea here...','Create My Content ✨','Your Result','Your generated content will appear here.','Copy Result','© 2026 ZUNQERIVA AI — Create Without Limits','Please enter your idea first.','Tool','Idea','This is a preview. The AI is not connected yet.','Copied!','Please select and copy the result.','Creating your content...','Something went wrong. Please try again later.','🎤 Speak','🔴 Listening... tap to stop','🔊 Listen','The microphone is not working. Allow microphone access or type your idea.','Voice is not available on this device.'],
-fr:['VOTRE STUDIO CRÉATIF IA','Transformez vos idées en quelque chose de génial.','Créez du contenu, développez des idées et préparez votre prochain projet avec ZUNQERIVA AI.','Assistant créatif','Choisissez votre outil','Contenu réseaux sociaux','Script vidéo','Description de produit','Idées de business','Traduction','Décrivez votre idée','Écrivez votre idée ici...','Créer mon contenu ✨','Votre résultat','Votre contenu apparaîtra ici.','Copier le résultat','© 2026 ZUNQERIVA AI — Créez sans limites','Écrivez d\'abord votre idée.','Outil','Idée','Ceci est un aperçu. L\'IA n\'est pas encore connectée.','Copié !','Sélectionnez et copiez le texte.','Création en cours...','Un problème est survenu. Réessayez plus tard.','🎤 Parler','🔴 Je vous écoute... touchez pour arrêter','🔊 Écouter','Le micro ne fonctionne pas. Autorisez le micro ou écrivez votre idée.','La voix n\'est pas disponible sur cet appareil.']
+ary:['ستوديو الإبداع الخاص بيك بالذكاء الاصطناعي','حوّل الأفكار ديالك لشي حاجة زوينة.','صاوب المحتوى، طوّر الأفكار ووجّد المشروع الجاي مع ZUNQERIVA AI.','المساعد الإبداعي','ختار الأداة','محتوى السوشيال ميديا','سيناريو ديال فيديو','وصف ديال منتوج','أفكار ديال المشاريع','الترجمة','وصف الفكرة ديالك','كتب الفكرة ديالك هنا...','صاوب ليا المحتوى ✨','النتيجة ديالك','المحتوى ديالك غيبان هنا.','كوبي النتيجة','© 2026 ZUNQERIVA AI — صاوب بلا حدود','كتب الفكرة ديالك هي الأولى.','الأداة','الفكرة','هادي غير نسخة تجريبية. الذكاء الاصطناعي مازال ما مربوطش.','تكوبات!','ختار النص وكوبيه بيدك.','كنصاوب ليك المحتوى...','وقع مشكل. عاود جرب من بعد.','🎤 هضر','🔴 كنسمعك... ضغط باش توقف','🔊 سمع الجواب','الميكرو ما خدامش. سمح للمتصفح يستعمل الميكرو، ولا كتب الفكرة.','الصوت ما متوفرش ف هاد التيليفون.','سولني'],
+ar:['استوديو الإبداع الخاص بك بالذكاء الاصطناعي','حوّل أفكارك إلى شيء رائع.','أنشئ المحتوى، طوّر الأفكار وحضّر مشروعك القادم مع ZUNQERIVA AI.','المساعد الإبداعي','اختر الأداة','محتوى مواقع التواصل','سيناريو فيديو','وصف منتج','أفكار مشاريع','الترجمة','صف فكرتك','اكتب فكرتك هنا...','أنشئ المحتوى ✨','النتيجة','سيظهر المحتوى هنا.','نسخ النتيجة','© 2026 ZUNQERIVA AI — أبدع بلا حدود','اكتب فكرتك أولاً.','الأداة','الفكرة','هذه نسخة تجريبية. الذكاء الاصطناعي غير مربوط بعد.','تم النسخ!','حدد النص وانسخه يدوياً.','جارٍ إنشاء المحتوى...','حدث خطأ. حاول مرة أخرى لاحقاً.','🎤 تحدّث','🔴 أستمع إليك... اضغط للإيقاف','🔊 استمع للجواب','تعذر استخدام الميكروفون. اسمح للمتصفح باستعماله أو اكتب فكرتك.','الصوت غير متوفر على هذا الجهاز.','اسألني'],
+en:['YOUR PERSONAL AI CREATIVE STUDIO','Turn your ideas into something amazing.','Create content, develop ideas and prepare your next project with ZUNQERIVA AI.','Creative Assistant','Choose your tool','Social Media Content','Video Script','Product Description','Business Ideas','Translation','Describe your idea','Write your idea here...','Create My Content ✨','Your Result','Your generated content will appear here.','Copy Result','© 2026 ZUNQERIVA AI — Create Without Limits','Please enter your idea first.','Tool','Idea','This is a preview. The AI is not connected yet.','Copied!','Please select and copy the result.','Creating your content...','Something went wrong. Please try again later.','🎤 Speak','🔴 Listening... tap to stop','🔊 Listen','The microphone is not working. Allow microphone access or type your idea.','Voice is not available on this device.','Ask me'],
+fr:['VOTRE STUDIO CRÉATIF IA','Transformez vos idées en quelque chose de génial.','Créez du contenu, développez des idées et préparez votre prochain projet avec ZUNQERIVA AI.','Assistant créatif','Choisissez votre outil','Contenu réseaux sociaux','Script vidéo','Description de produit','Idées de business','Traduction','Décrivez votre idée','Écrivez votre idée ici...','Créer mon contenu ✨','Votre résultat','Votre contenu apparaîtra ici.','Copier le résultat','© 2026 ZUNQERIVA AI — Créez sans limites','Écrivez d\'abord votre idée.','Outil','Idée','Ceci est un aperçu. L\'IA n\'est pas encore connectée.','Copié !','Sélectionnez et copiez le texte.','Création en cours...','Un problème est survenu. Réessayez plus tard.','🎤 Parler','🔴 Je vous écoute... touchez pour arrêter','🔊 Écouter','Le micro ne fonctionne pas. Autorisez le micro ou écrivez votre idée.','La voix n\'est pas disponible sur cet appareil.','Posez une question']
 };
 let lang='en';
 const $=id=>document.getElementById(id);
@@ -90,7 +91,7 @@ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
 $('prompt').placeholder=t('placeholder');
 document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
 show();
-if(rec)rec.abort();
+if(rec){rec.onend=null;rec.abort();rec=null;}
 if(window.speechSynthesis)window.speechSynthesis.cancel();
 micLabel();
 }
@@ -119,10 +120,12 @@ if(rec){rec.stop();return;}
 if(!SR){alert(t('micFail'));return;}
 const before=$('prompt').value.trim();
 const r=new SR();
+let heard=false,failed=false;
 r.lang=VOICE[lang];r.interimResults=true;
-r.onresult=e=>{const said=Array.from(e.results).map(x=>x[0].transcript).join('');$('prompt').value=(before+' '+said).trim();};
-r.onerror=e=>{if(e.error!=='aborted'&&e.error!=='no-speech')alert(t('micFail'));};
-r.onend=()=>{rec=null;micLabel();};
+r.onresult=e=>{const said=Array.from(e.results).map(x=>x[0].transcript).join('');$('prompt').value=(before+' '+said).trim();heard=!!said.trim();};
+r.onerror=e=>{failed=true;if(e.error!=='aborted'&&e.error!=='no-speech')alert(t('micFail'));};
+r.onend=async()=>{rec=null;micLabel();if(heard&&!failed&&!busy){await generate();speak();}};
+if(window.speechSynthesis)window.speechSynthesis.cancel();
 try{r.start();rec=r;}catch(e){alert(t('micFail'));}
 micLabel();
 }
