@@ -22,62 +22,90 @@ textarea{height:125px;resize:vertical}
 button{width:100%;padding:15px;background:#8b5cf6;color:white;border:0;border-radius:10px;font-size:16px;font-weight:bold;margin-top:18px}
 button:active{opacity:.8}
 #result{white-space:pre-wrap;overflow-wrap:anywhere;color:#e5e7eb;line-height:1.6}
+.langs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.langs button{width:auto;margin:0;padding:8px 12px;font-size:14px;background:#151d32;border:1px solid #34415f}
+.langs button.on{background:#8b5cf6}
 footer{text-align:center;color:#77839c;padding:25px;font-size:12px}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">ZUNQERIVA <span>AI</span></div>
+<div class="langs">
+<button data-l="ary">الدارجة</button>
+<button data-l="ar">العربية</button>
+<button data-l="en">English</button>
+<button data-l="fr">Français</button>
+</div>
 </header>
 <main>
-<div class="tag">YOUR PERSONAL AI CREATIVE STUDIO</div>
-<h1>Turn your ideas into something amazing.</h1>
-<p>Create content, develop ideas and prepare your next project with ZUNQERIVA AI.</p>
+<div class="tag" data-t="tag">YOUR PERSONAL AI CREATIVE STUDIO</div>
+<h1 data-t="title">Turn your ideas into something amazing.</h1>
+<p data-t="intro">Create content, develop ideas and prepare your next project with ZUNQERIVA AI.</p>
 
 <div class="card">
-<h2>Creative Assistant</h2>
-<label for="tool">Choose your tool</label>
+<h2 data-t="assistant">Creative Assistant</h2>
+<label for="tool" data-t="toolLabel">Choose your tool</label>
 <select id="tool">
-<option>Social Media Content</option>
-<option>Video Script</option>
-<option>Product Description</option>
-<option>Business Ideas</option>
-<option>Translation</option>
+<option value="social" data-t="social">Social Media Content</option>
+<option value="video" data-t="video">Video Script</option>
+<option value="product" data-t="product">Product Description</option>
+<option value="business" data-t="business">Business Ideas</option>
+<option value="translation" data-t="translation">Translation</option>
 </select>
 
-<label for="prompt">Describe your idea</label>
+<label for="prompt" data-t="ideaLabel">Describe your idea</label>
 <textarea id="prompt" placeholder="Write your idea here..."></textarea>
 
-<button onclick="generate()">Create My Content ✨</button>
+<button onclick="generate()" data-t="create">Create My Content ✨</button>
 </div>
 
 <div class="card">
-<h2>Your Result</h2>
+<h2 data-t="yourResult">Your Result</h2>
 <p id="result">Your generated content will appear here.</p>
-<button onclick="copyResult()">Copy Result</button>
+<button onclick="copyResult()" data-t="copy">Copy Result</button>
 </div>
 </main>
-<footer>© 2026 ZUNQERIVA AI — Create Without Limits</footer>
+<footer data-t="footer">© 2026 ZUNQERIVA AI — Create Without Limits</footer>
 
 <script>
+const K=['tag','title','intro','assistant','toolLabel','social','video','product','business','translation','ideaLabel','placeholder','create','yourResult','empty','copy','footer','needIdea','tool','idea','preview','copied','manual'];
+const T={
+ary:['ستوديو الإبداع الخاص بيك بالذكاء الاصطناعي','حوّل الأفكار ديالك لشي حاجة زوينة.','صاوب المحتوى، طوّر الأفكار ووجّد المشروع الجاي مع ZUNQERIVA AI.','المساعد الإبداعي','ختار الأداة','محتوى السوشيال ميديا','سيناريو ديال فيديو','وصف ديال منتوج','أفكار ديال المشاريع','الترجمة','وصف الفكرة ديالك','كتب الفكرة ديالك هنا...','صاوب ليا المحتوى ✨','النتيجة ديالك','المحتوى ديالك غيبان هنا.','كوبي النتيجة','© 2026 ZUNQERIVA AI — صاوب بلا حدود','كتب الفكرة ديالك هي الأولى.','الأداة','الفكرة','هادي غير نسخة تجريبية. الذكاء الاصطناعي مازال ما مربوطش.','تكوبات!','ختار النص وكوبيه بيدك.'],
+ar:['استوديو الإبداع الخاص بك بالذكاء الاصطناعي','حوّل أفكارك إلى شيء رائع.','أنشئ المحتوى، طوّر الأفكار وحضّر مشروعك القادم مع ZUNQERIVA AI.','المساعد الإبداعي','اختر الأداة','محتوى مواقع التواصل','سيناريو فيديو','وصف منتج','أفكار مشاريع','الترجمة','صف فكرتك','اكتب فكرتك هنا...','أنشئ المحتوى ✨','النتيجة','سيظهر المحتوى هنا.','نسخ النتيجة','© 2026 ZUNQERIVA AI — أبدع بلا حدود','اكتب فكرتك أولاً.','الأداة','الفكرة','هذه نسخة تجريبية. الذكاء الاصطناعي غير مربوط بعد.','تم النسخ!','حدد النص وانسخه يدوياً.'],
+en:['YOUR PERSONAL AI CREATIVE STUDIO','Turn your ideas into something amazing.','Create content, develop ideas and prepare your next project with ZUNQERIVA AI.','Creative Assistant','Choose your tool','Social Media Content','Video Script','Product Description','Business Ideas','Translation','Describe your idea','Write your idea here...','Create My Content ✨','Your Result','Your generated content will appear here.','Copy Result','© 2026 ZUNQERIVA AI — Create Without Limits','Please enter your idea first.','Tool','Idea','This is a preview. The AI is not connected yet.','Copied!','Please select and copy the result.'],
+fr:['VOTRE STUDIO CRÉATIF IA','Transformez vos idées en quelque chose de génial.','Créez du contenu, développez des idées et préparez votre prochain projet avec ZUNQERIVA AI.','Assistant créatif','Choisissez votre outil','Contenu réseaux sociaux','Script vidéo','Description de produit','Idées de business','Traduction','Décrivez votre idée','Écrivez votre idée ici...','Créer mon contenu ✨','Votre résultat','Votre contenu apparaîtra ici.','Copier le résultat','© 2026 ZUNQERIVA AI — Créez sans limites','Écrivez d\'abord votre idée.','Outil','Idée','Ceci est un aperçu. L\'IA n\'est pas encore connectée.','Copié !','Sélectionnez et copiez le texte.']
+};
+let lang='ary', filled=false;
+const $=id=>document.getElementById(id);
+const t=k=>T[lang][K.indexOf(k)];
+function setLang(l){
+lang=T[l]?l:'ary';
+const rtl=lang==='ary'||lang==='ar';
+document.documentElement.lang=lang==='ary'?'ar-MA':lang;
+document.documentElement.dir=rtl?'rtl':'ltr';
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+$('prompt').placeholder=t('placeholder');
+document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+if(filled){generate();}else{$('result').textContent=t('empty');}
+try{localStorage.setItem('lang',lang);}catch(e){}
+}
 function generate(){
-const idea=document.getElementById('prompt').value.trim();
-const tool=document.getElementById('tool').value;
-const result=document.getElementById('result');
-if(!idea){result.textContent="Please enter your idea first.";return;}
-result.textContent=
-"Your selected tool: "+tool+
-"\n\nYour idea: "+idea+
-"\n\nThis is your ZUNQERIVA AI preview. Connect an AI service to generate professional content from your idea.";
+const idea=$('prompt').value.trim();
+const tool=$('tool').value;
+filled=!!idea;
+$('result').textContent=idea?t('tool')+": "+t(tool)+"\n\n"+t('idea')+": "+idea+"\n\n"+t('preview'):t('needIdea');
 }
 function copyResult(){
-const text=document.getElementById('result').textContent;
+const manual=()=>alert(t('manual'));
 if(navigator.clipboard){
-navigator.clipboard.writeText(text).then(()=>alert("Copied!"));
-}else{
-alert("Please select and copy the result.");
+navigator.clipboard.writeText($('result').textContent).then(()=>alert(t('copied')),manual);
+}else{manual();}
 }
-}
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+let saved='ary';
+try{saved=localStorage.getItem('lang')||'ary';}catch(e){}
+setLang(saved);
 </script>
 </body>
 </html>
