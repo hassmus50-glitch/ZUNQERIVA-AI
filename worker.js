@@ -9,6 +9,8 @@ const TOOLS = {
 };
 const LANGS = { en: "English", ary: "Moroccan Darija written in Arabic script", ar: "Modern Standard Arabic", fr: "French" };
 
+const RULES = " Use only facts given by the user. Never invent product types, ingredients, origin, prices, offers, certifications or customer opinions. Never claim health or medical benefits. If a detail is missing, leave it out.";
+
 export default {
   async fetch(request, env) {
     const headers = {
@@ -31,7 +33,7 @@ export default {
     try {
       const out = await env.AI.run(MODEL, {
         messages: [
-          { role: "system", content: TOOLS[body.tool] + language + " Plain text, no markdown." },
+          { role: "system", content: TOOLS[body.tool] + language + " Plain text, no markdown." + RULES },
           { role: "user", content: idea }
         ],
         max_completion_tokens: 700,
