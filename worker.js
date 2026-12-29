@@ -1,6 +1,7 @@
 const SITE = "https://hassmus50-glitch.github.io";
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const TOOLS = {
+  ask: "Answer the user's question directly and briefly. You cannot search the internet, so say so when the answer depends on recent information. If you are not sure, say that you are not sure. Do not promise earnings. For health, legal or money matters, advise checking with a professional.",
   social: "Write a ready-to-post social media text about the idea.",
   video: "Write a short video script about the idea, with a hook, the main part and an ending.",
   product: "Write an honest product description. Do not invent features, prices or guarantees.",
@@ -33,7 +34,7 @@ export default {
     try {
       const out = await env.AI.run(MODEL, {
         messages: [
-          { role: "system", content: TOOLS[body.tool] + language + " Plain text, no markdown." + RULES },
+          { role: "system", content: TOOLS[body.tool] + language + " Plain text, no markdown." + (body.tool === "ask" ? "" : RULES) },
           { role: "user", content: idea }
         ],
         max_completion_tokens: 700,
