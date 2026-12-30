@@ -10,6 +10,25 @@ const TOOLS = {
 };
 const LANGS = { en: "English", ary: "Moroccan Darija written in Arabic script", ar: "Modern Standard Arabic", fr: "French" };
 
+const DAILY_LIMIT = 20;
+
+// Counts one visitor's questions for one day, then deletes itself.
+export class Limiter {
+  constructor(state) { this.storage = state.storage; }
+  async fetch(request) {
+    let used = (await this.storage.get("used")) || 0;
+    if (new URL(request.url).pathname === "/back") {
+      await this.storage.put("used", Math.max(0, used - 1));
+      return Response.json({});
+    }
+    if (used >= DAILY_LIMIT) return Response.json({ ok: false });
+    if (!used) await this.storage.setAlarm(Date.now() + 25 * 60 * 60 * 1000);
+    await this.storage.put("used", ++used);
+    return Response.json({ ok: true, left: DAILY_LIMIT - used });
+  }
+  async alarm() { await this.storage.deleteAll(); }
+}
+
 const RULES = " Use only facts given by the user. Never invent product types, ingredients, origin, prices, offers, certifications or customer opinions. Never claim health or medical benefits. If a detail is missing, leave it out.";
 
 export default {
@@ -31,6 +50,15 @@ export default {
     const lang = Object.hasOwn(LANGS, body.lang) ? LANGS[body.lang] : LANGS.en;
     const language = body.tool === "translation" ? "" : " Answer in " + lang + ".";
 
+    const visitor = (request.headers.get("CF-Connecting-IP") || "unknown") + " " + new Date().toISOString().slice(0, 10);
+    const counter = env.LIMITER.get(env.LIMITER.idFromName(visitor));
+    const quota = await (await counter.fetch("https://limit/take")).json();
+    if (!quota.ok) return reply({ error: "limit" }, 429);
+    const fail = async (error, status) => {
+      await counter.fetch("https://limit/back");
+      return reply({ error }, status);
+    };
+
     try {
       const out = await env.AI.run(MODEL, {
         messages: [
@@ -41,9 +69,9 @@ export default {
         chat_template_kwargs: { enable_thinking: false }
       });
       const text = out?.choices?.[0]?.message?.content ?? out?.response;
-      return text ? reply({ text }) : reply({ error: "empty" }, 502);
+      return text ? reply({ text, left: quota.left }) : await fail("empty", 502);
     } catch (e) {
-      return reply({ error: "ai unavailable" }, 503);
+      return await fail("ai unavailable", 503);
     }
   }
 };
