@@ -29,7 +29,7 @@ export class Limiter {
   async alarm() { await this.storage.deleteAll(); }
 }
 
-const RULES = " Warm, persuasive wording about enjoyment and use is welcome, but every factual claim must come from the user. Never invent ingredients, origin, quality grades, stock or availability, delivery terms, prices, offers, certifications or customer opinions. Never claim health or medical benefits. A price given without a currency is in Moroccan dirhams. If a detail is missing, leave it out.";
+const RULES = " Warm, persuasive wording about enjoyment and use is welcome, but every factual claim must come from the user. Never invent ingredients, origin, quality grades, stock or availability, delivery terms, prices, offers, certifications or customer opinions. Never claim health or medical benefits. A price given without a currency is in Moroccan dirhams. Do not describe the product as natural, pure, original, authentic, traditional, organic, homemade, fresh or best unless the user wrote that, including in the headline and hashtags. If a detail is missing, leave it out.";
 
 export default {
   async fetch(request, env) {
