@@ -60,8 +60,9 @@ main{padding-top:22px}
 .tag{display:inline-block;padding:7px 14px;border-radius:999px;background:rgba(168,85,247,.14);border:1px solid rgba(168,85,247,.4);color:#d8b4fe;font-weight:bold}
 h1{font-size:32px;margin:18px 0 10px;background:linear-gradient(90deg,#fff,#d8b4fe);-webkit-background-clip:text;background-clip:text;color:transparent}
 .card{background:linear-gradient(180deg,rgba(32,40,70,.85),rgba(18,24,46,.9));border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:20px}
-select,textarea{border-radius:14px;background:#0b1022;border:1px solid rgba(255,255,255,.12);font-family:inherit;font-size:16px}
-select:focus,textarea:focus{outline:2px solid #a855f7;border-color:transparent}
+input[type=text]{width:100%;padding:14px;color:#fff}
+select,textarea,input[type=text]{border-radius:14px;background:#0b1022;border:1px solid rgba(255,255,255,.12);font-family:inherit;font-size:16px}
+select:focus,textarea:focus,input[type=text]:focus{outline:2px solid #a855f7;border-color:transparent}
 button{font-family:inherit;border-radius:14px;cursor:pointer;transition:transform .12s}
 button:active{transform:scale(.97)}
 button:not(.ghost):not(.icon):not(.old):not(#mic):not([data-l]),.langs button.on{background:var(--grad);border-color:transparent;box-shadow:0 6px 18px rgba(168,85,247,.35)}
@@ -106,19 +107,26 @@ button:not(.ghost):not(.icon):not(.old):not(#mic):not([data-l]),.langs button.on
 <h2 data-t="assistant">Creative Assistant</h2>
 <label for="tool" data-t="toolLabel">Choose your tool</label>
 <select id="tool">
-<option value="ask" data-t="ask">Ask me</option>
-<option value="social" data-t="social">Social Media Content</option>
-<option value="video" data-t="video">Video Script</option>
 <option value="product" data-t="product">Product Description</option>
-<option value="business" data-t="business">Business Ideas</option>
+<option value="social" data-t="social">Ad Post</option>
+<option value="reply" data-t="reply">Reply to a Customer</option>
+<option value="video" data-t="video">Video Script</option>
 <option value="translation" data-t="translation">Translation</option>
+<option value="ask" data-t="ask">Ask me</option>
 </select>
+
+<div id="fields">
+<label for="pname" data-t="pname">Product name</label>
+<input type="text" id="pname" maxlength="100" dir="auto">
+<label for="price" data-t="price">Price (optional)</label>
+<input type="text" id="price" maxlength="40" dir="auto">
+</div>
 
 <label for="prompt" data-t="ideaLabel">Describe your idea</label>
 <textarea id="prompt" placeholder="Write your idea here..."></textarea>
 
 <button id="mic" type="button" onclick="listen()"></button>
-<button onclick="generate()" data-t="create">Create My Content ✨</button>
+<button onclick="generate()" id="go"></button>
 <p id="left" hidden></p>
 </div>
 
@@ -132,12 +140,12 @@ button:not(.ghost):not(.icon):not(.old):not(#mic):not([data-l]),.langs button.on
 <footer data-t="footer">© 2026 ZUNQERIVA AI — Create Without Limits</footer>
 
 <script>
-const K=['tag','title','intro','assistant','toolLabel','social','video','product','business','translation','ideaLabel','placeholder','create','yourResult','empty','copy','footer','needIdea','tool','idea','preview','copied','manual','loading','fail','mic','listening','speak','micFail','voiceFail','ask','close','newQ','history','noHistory','settings','autoRead','speed','size','clear','confirmClear','about','aboutText','limit','left'];
+const K=['tag','title','intro','assistant','toolLabel','social','video','product','business','translation','ideaLabel','placeholder','create','yourResult','empty','copy','footer','needIdea','tool','idea','preview','copied','manual','loading','fail','mic','listening','speak','micFail','voiceFail','ask','close','newQ','history','noHistory','settings','autoRead','speed','size','clear','confirmClear','about','aboutText','limit','left','reply','pname','price','details','message','askLabel','askBtn'];
 const T={
-ary:['ستوديو الإبداع الخاص بيك بالذكاء الاصطناعي','حوّل الأفكار ديالك لشي حاجة زوينة.','صاوب المحتوى، طوّر الأفكار ووجّد المشروع الجاي مع ZUNQERIVA AI.','المساعد الإبداعي','ختار الأداة','محتوى السوشيال ميديا','سيناريو ديال فيديو','وصف ديال منتوج','أفكار ديال المشاريع','الترجمة','وصف الفكرة ديالك','كتب الفكرة ديالك هنا...','صاوب ليا المحتوى ✨','النتيجة ديالك','المحتوى ديالك غيبان هنا.','كوبي النتيجة','© 2026 ZUNQERIVA AI — صاوب بلا حدود','كتب الفكرة ديالك هي الأولى.','الأداة','الفكرة','هادي غير نسخة تجريبية. الذكاء الاصطناعي مازال ما مربوطش.','تكوبات!','ختار النص وكوبيه بيدك.','كنصاوب ليك المحتوى...','وقع مشكل. عاود جرب من بعد.','🎤 هضر','🔴 كنسمعك... ضغط باش توقف','🔊 سمع الجواب','الميكرو ما خدامش. سمح للمتصفح يستعمل الميكرو، ولا كتب الفكرة.','الصوت ما متوفرش ف هاد التيليفون.','سولني','✕ سد','➕ سؤال جديد','🕘 السجل','مازال ما كاين والو.','⚙️ الإعدادات','يقرا الجواب بوحدو من بعد ما نهضر','سرعة الصوت','كبر الكتابة ديال الجواب','🗑️ مسح السجل','واش بغيتي تمسح السجل كامل؟','ℹ️ على التطبيق','السجل كيتحفظ غير ف هاد التيليفون. الأسئلة كتتصيفط لخدمة الذكاء الاصطناعي ديال Cloudflare، والهضرة كيعالجها المتصفح. ما تكتبش معلومات سرية. الذكاء الاصطناعي يقدر يغلط. كنستعملو عنوان IP باش نحسبو الحد اليومي.','ساليتي الأسئلة ديال اليوم. رجع غدا إن شاء الله.','الأسئلة اللي بقاو ليك اليوم:'],
-ar:['استوديو الإبداع الخاص بك بالذكاء الاصطناعي','حوّل أفكارك إلى شيء رائع.','أنشئ المحتوى، طوّر الأفكار وحضّر مشروعك القادم مع ZUNQERIVA AI.','المساعد الإبداعي','اختر الأداة','محتوى مواقع التواصل','سيناريو فيديو','وصف منتج','أفكار مشاريع','الترجمة','صف فكرتك','اكتب فكرتك هنا...','أنشئ المحتوى ✨','النتيجة','سيظهر المحتوى هنا.','نسخ النتيجة','© 2026 ZUNQERIVA AI — أبدع بلا حدود','اكتب فكرتك أولاً.','الأداة','الفكرة','هذه نسخة تجريبية. الذكاء الاصطناعي غير مربوط بعد.','تم النسخ!','حدد النص وانسخه يدوياً.','جارٍ إنشاء المحتوى...','حدث خطأ. حاول مرة أخرى لاحقاً.','🎤 تحدّث','🔴 أستمع إليك... اضغط للإيقاف','🔊 استمع للجواب','تعذر استخدام الميكروفون. اسمح للمتصفح باستعماله أو اكتب فكرتك.','الصوت غير متوفر على هذا الجهاز.','اسألني','✕ إغلاق','➕ سؤال جديد','🕘 السجل','لا يوجد شيء بعد.','⚙️ الإعدادات','قراءة الجواب تلقائياً بعد التحدث','سرعة الصوت','حجم خط الجواب','🗑️ مسح السجل','هل تريد مسح السجل كله؟','ℹ️ حول التطبيق','يُحفظ السجل على هذا الهاتف فقط. تُرسل الأسئلة إلى خدمة الذكاء الاصطناعي من Cloudflare، ويعالج المتصفح الصوت. لا تكتب معلومات سرية. قد يخطئ الذكاء الاصطناعي. نستعمل عنوان IP لحساب الحد اليومي.','انتهت أسئلة اليوم. عد غداً إن شاء الله.','الأسئلة المتبقية لك اليوم:'],
-en:['YOUR PERSONAL AI CREATIVE STUDIO','Turn your ideas into something amazing.','Create content, develop ideas and prepare your next project with ZUNQERIVA AI.','Creative Assistant','Choose your tool','Social Media Content','Video Script','Product Description','Business Ideas','Translation','Describe your idea','Write your idea here...','Create My Content ✨','Your Result','Your generated content will appear here.','Copy Result','© 2026 ZUNQERIVA AI — Create Without Limits','Please enter your idea first.','Tool','Idea','This is a preview. The AI is not connected yet.','Copied!','Please select and copy the result.','Creating your content...','Something went wrong. Please try again later.','🎤 Speak','🔴 Listening... tap to stop','🔊 Listen','The microphone is not working. Allow microphone access or type your idea.','Voice is not available on this device.','Ask me','✕ Close','➕ New question','🕘 History','Nothing here yet.','⚙️ Settings','Read the answer aloud after I speak','Voice speed','Answer text size','🗑️ Clear history','Delete all history?','ℹ️ About','History is saved on this phone only. Questions are sent to Cloudflare AI, and your browser processes the voice. Do not enter secret information. AI can make mistakes. Your IP address is used to count the daily limit.','You have used all of today’s questions. Come back tomorrow.','Questions left today:'],
-fr:['VOTRE STUDIO CRÉATIF IA','Transformez vos idées en quelque chose de génial.','Créez du contenu, développez des idées et préparez votre prochain projet avec ZUNQERIVA AI.','Assistant créatif','Choisissez votre outil','Contenu réseaux sociaux','Script vidéo','Description de produit','Idées de business','Traduction','Décrivez votre idée','Écrivez votre idée ici...','Créer mon contenu ✨','Votre résultat','Votre contenu apparaîtra ici.','Copier le résultat','© 2026 ZUNQERIVA AI — Créez sans limites','Écrivez d\'abord votre idée.','Outil','Idée','Ceci est un aperçu. L\'IA n\'est pas encore connectée.','Copié !','Sélectionnez et copiez le texte.','Création en cours...','Un problème est survenu. Réessayez plus tard.','🎤 Parler','🔴 Je vous écoute... touchez pour arrêter','🔊 Écouter','Le micro ne fonctionne pas. Autorisez le micro ou écrivez votre idée.','La voix n\'est pas disponible sur cet appareil.','Posez une question','✕ Fermer','➕ Nouvelle question','🕘 Historique','Rien pour le moment.','⚙️ Réglages','Lire la réponse après que j’ai parlé','Vitesse de la voix','Taille du texte de la réponse','🗑️ Effacer l’historique','Effacer tout l’historique ?','ℹ️ À propos','L’historique reste sur ce téléphone. Les questions sont envoyées à l’IA de Cloudflare et le navigateur traite la voix. N’écrivez pas d’informations secrètes. L’IA peut se tromper. Votre adresse IP sert à compter la limite quotidienne.','Vous avez utilisé toutes les questions du jour. Revenez demain.','Questions restantes aujourd’hui :']
+ary:['مساعد البائعين بالذكاء الاصطناعي','بيع حسن بكلام واضح.','صاوب وصف المنتوج، الإشهار، والجواب على الزبون فثواني.','مساعد البيع','ختار الأداة','منشور إشهاري','سيناريو فيديو قصير','وصف المنتوج','أفكار ديال المشاريع','الترجمة','وصف الفكرة ديالك','كتب هنا...','صاوب ✨','النتيجة ديالك','المحتوى ديالك غيبان هنا.','كوبي النتيجة','© 2026 ZUNQERIVA AI — صاوب بلا حدود','كتب المعلومات هي الأولى.','الأداة','الفكرة','هادي غير نسخة تجريبية. الذكاء الاصطناعي مازال ما مربوطش.','تكوبات!','ختار النص وكوبيه بيدك.','كنصاوب ليك المحتوى...','وقع مشكل. عاود جرب من بعد.','🎤 هضر','🔴 كنسمعك... ضغط باش توقف','🔊 سمع الجواب','الميكرو ما خدامش. سمح للمتصفح يستعمل الميكرو، ولا كتب الفكرة.','الصوت ما متوفرش ف هاد التيليفون.','سولني','✕ سد','➕ سؤال جديد','🕘 السجل','مازال ما كاين والو.','⚙️ الإعدادات','يقرا الجواب بوحدو من بعد ما نهضر','سرعة الصوت','كبر الكتابة ديال الجواب','🗑️ مسح السجل','واش بغيتي تمسح السجل كامل؟','ℹ️ على التطبيق','السجل كيتحفظ غير ف هاد التيليفون. الأسئلة كتتصيفط لخدمة الذكاء الاصطناعي ديال Cloudflare، والهضرة كيعالجها المتصفح. ما تكتبش معلومات سرية. الذكاء الاصطناعي يقدر يغلط. كنستعملو عنوان IP باش نحسبو الحد اليومي.','ساليتي الأسئلة ديال اليوم. رجع غدا إن شاء الله.','الأسئلة اللي بقاو ليك اليوم:','الجواب على الزبون','سمية المنتوج','الثمن (إلا بغيتي)','المميزات والمعلومات','شنو قال ليك الزبون؟ وشنو بغيتي تجاوبو؟','كتب السؤال ولا النص','سول'],
+ar:['مساعد البائعين بالذكاء الاصطناعي','بِع أفضل بكلمات واضحة.','أنشئ وصف المنتج والإعلان والرد على الزبون في ثوانٍ.','مساعد البيع','اختر الأداة','منشور إعلاني','سيناريو فيديو قصير','وصف المنتج','أفكار مشاريع','الترجمة','صف فكرتك','اكتب هنا...','أنشئ ✨','النتيجة','سيظهر المحتوى هنا.','نسخ النتيجة','© 2026 ZUNQERIVA AI — أبدع بلا حدود','اكتب المعلومات أولاً.','الأداة','الفكرة','هذه نسخة تجريبية. الذكاء الاصطناعي غير مربوط بعد.','تم النسخ!','حدد النص وانسخه يدوياً.','جارٍ إنشاء المحتوى...','حدث خطأ. حاول مرة أخرى لاحقاً.','🎤 تحدّث','🔴 أستمع إليك... اضغط للإيقاف','🔊 استمع للجواب','تعذر استخدام الميكروفون. اسمح للمتصفح باستعماله أو اكتب فكرتك.','الصوت غير متوفر على هذا الجهاز.','اسألني','✕ إغلاق','➕ سؤال جديد','🕘 السجل','لا يوجد شيء بعد.','⚙️ الإعدادات','قراءة الجواب تلقائياً بعد التحدث','سرعة الصوت','حجم خط الجواب','🗑️ مسح السجل','هل تريد مسح السجل كله؟','ℹ️ حول التطبيق','يُحفظ السجل على هذا الهاتف فقط. تُرسل الأسئلة إلى خدمة الذكاء الاصطناعي من Cloudflare، ويعالج المتصفح الصوت. لا تكتب معلومات سرية. قد يخطئ الذكاء الاصطناعي. نستعمل عنوان IP لحساب الحد اليومي.','انتهت أسئلة اليوم. عد غداً إن شاء الله.','الأسئلة المتبقية لك اليوم:','الرد على الزبون','اسم المنتج','الثمن (اختياري)','المميزات والمعلومات','ماذا قال الزبون؟ وبماذا تريد الرد؟','اكتب السؤال أو النص','اسأل'],
+en:['AI ASSISTANT FOR SELLERS','Sell better with clear words.','Write product descriptions, ads and customer replies in seconds.','Sales Assistant','Choose your tool','Ad Post','Short Video Script','Product Description','Business Ideas','Translation','Describe your idea','Write here...','Create ✨','Your Result','Your generated content will appear here.','Copy Result','© 2026 ZUNQERIVA AI — Create Without Limits','Please enter the details first.','Tool','Idea','This is a preview. The AI is not connected yet.','Copied!','Please select and copy the result.','Creating your content...','Something went wrong. Please try again later.','🎤 Speak','🔴 Listening... tap to stop','🔊 Listen','The microphone is not working. Allow microphone access or type your idea.','Voice is not available on this device.','Ask me','✕ Close','➕ New question','🕘 History','Nothing here yet.','⚙️ Settings','Read the answer aloud after I speak','Voice speed','Answer text size','🗑️ Clear history','Delete all history?','ℹ️ About','History is saved on this phone only. Questions are sent to Cloudflare AI, and your browser processes the voice. Do not enter secret information. AI can make mistakes. Your IP address is used to count the daily limit.','You have used all of today’s questions. Come back tomorrow.','Questions left today:','Reply to a Customer','Product name','Price (optional)','Features and details','What did the customer say, and what do you want to answer?','Your question or text','Ask'],
+fr:['ASSISTANT IA POUR VENDEURS','Vendez mieux avec des mots clairs.','Créez descriptions, publicités et réponses aux clients en quelques secondes.','Assistant de vente','Choisissez votre outil','Publication publicitaire','Script de vidéo courte','Description de produit','Idées de business','Traduction','Décrivez votre idée','Écrivez ici...','Créer ✨','Votre résultat','Votre contenu apparaîtra ici.','Copier le résultat','© 2026 ZUNQERIVA AI — Créez sans limites','Écrivez d’abord les informations.','Outil','Idée','Ceci est un aperçu. L\'IA n\'est pas encore connectée.','Copié !','Sélectionnez et copiez le texte.','Création en cours...','Un problème est survenu. Réessayez plus tard.','🎤 Parler','🔴 Je vous écoute... touchez pour arrêter','🔊 Écouter','Le micro ne fonctionne pas. Autorisez le micro ou écrivez votre idée.','La voix n\'est pas disponible sur cet appareil.','Posez une question','✕ Fermer','➕ Nouvelle question','🕘 Historique','Rien pour le moment.','⚙️ Réglages','Lire la réponse après que j’ai parlé','Vitesse de la voix','Taille du texte de la réponse','🗑️ Effacer l’historique','Effacer tout l’historique ?','ℹ️ À propos','L’historique reste sur ce téléphone. Les questions sont envoyées à l’IA de Cloudflare et le navigateur traite la voix. N’écrivez pas d’informations secrètes. L’IA peut se tromper. Votre adresse IP sert à compter la limite quotidienne.','Vous avez utilisé toutes les questions du jour. Revenez demain.','Questions restantes aujourd’hui :','Répondre à un client','Nom du produit','Prix (facultatif)','Caractéristiques et détails','Qu’a dit le client, et que voulez-vous répondre ?','Votre question ou texte','Demander']
 };
 let lang='en';
 const $=id=>document.getElementById(id);
@@ -151,6 +159,7 @@ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
 $('prompt').placeholder=t('placeholder');
 document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
 show();
+fields();
 if(rec){rec.onend=null;rec.abort();rec=null;}
 if(window.speechSynthesis)window.speechSynthesis.cancel();
 micLabel();
@@ -161,7 +170,13 @@ let left=null;
 function show(){$('result').textContent=state==='done'?output:t(state);$('left').hidden=left===null;$('left').textContent=left===null?'':t('left')+' '+left;}
 async function generate(){
 if(busy)return;
-const idea=$('prompt').value.trim();
+const details=$('prompt').value.trim();
+const parts=[details];
+if(SELL.includes($('tool').value)){
+const n=$('pname').value.trim(),p=$('price').value.trim();
+parts.splice(0,1,n&&'Product: '+n,p&&'Price: '+p,details&&'Details: '+details);
+}
+const idea=parts.filter(Boolean).join('\n');
 if(!idea){state='needIdea';show();return;}
 busy=true;state='loading';show();
 try{
@@ -171,13 +186,21 @@ if(r.status===429){left=0;state='limit';busy=false;show();return;}
 if(!r.ok||!d.text)throw new Error();
 if(typeof d.left==='number')left=d.left;
 output=d.text;state='done';
-remember({q:idea,a:output,tool:$('tool').value});
+remember({q:idea,a:output,tool:$('tool').value,d:details,n:$('pname').value,p:$('price').value});
 }catch(e){state='fail';}
 busy=false;show();
 }
 const VOICE={en:'en-US',ary:'ar-MA',ar:'ar-SA',fr:'fr-FR'};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let rec=null;
+const SELL=['product','social','video'];
+function fields(){
+const v=$('tool').value,sell=SELL.includes(v);
+$('fields').hidden=!sell;
+document.querySelector('[for=prompt]').textContent=t(sell?'details':v==='reply'?'message':'askLabel');
+$('go').textContent=t(v==='ask'?'askBtn':'create');
+}
+$('tool').onchange=fields;
 function micLabel(){$('mic').textContent=t(rec?'listening':'mic');}
 function listen(){
 if(rec){rec.stop();return;}
@@ -216,14 +239,14 @@ const box=$('history');box.textContent='';
 if(!past.length){box.textContent=t('noHistory');return;}
 past.forEach(x=>{
 const b=document.createElement('button');b.type='button';b.className='old';b.dir='auto';b.textContent=x.q;
-b.onclick=()=>{if(busy)return;$('prompt').value=x.q;$('tool').value=x.tool;output=x.a;state='done';show();menu(false);};
+b.onclick=()=>{if(busy)return;$('prompt').value=x.d??x.q;$('pname').value=x.n||'';$('price').value=x.p||'';$('tool').value=x.tool;if(!$('tool').value)$('tool').value='ask';fields();output=x.a;state='done';show();menu(false);};
 box.appendChild(b);
 });
 }
 function menu(open){$('menu').hidden=!open;$('shade').hidden=!open;}
 $('open').onclick=()=>menu(true);
 $('close').onclick=$('shade').onclick=()=>menu(false);
-$('new').onclick=()=>{if(busy)return;$('prompt').value='';output='';state='empty';show();menu(false);if(window.speechSynthesis)window.speechSynthesis.cancel();};
+$('new').onclick=()=>{if(busy)return;$('prompt').value=$('pname').value=$('price').value='';output='';state='empty';show();menu(false);if(window.speechSynthesis)window.speechSynthesis.cancel();};
 $('clear').onclick=()=>{if(confirm(t('confirmClear'))){past=[];save('history',past);drawHistory();}};
 $('autoRead').checked=load('autoRead',true)!==false;
 $('autoRead').onchange=()=>save('autoRead',$('autoRead').checked);

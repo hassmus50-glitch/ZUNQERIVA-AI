@@ -2,10 +2,10 @@ const SITE = "https://hassmus50-glitch.github.io";
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const TOOLS = {
   ask: "Answer the user's question directly and briefly. You cannot search the internet, so say so when the answer depends on recent information. If you are not sure, say that you are not sure. Do not promise earnings. For health, legal or money matters, advise checking with a professional.",
-  social: "Write a ready-to-post social media text about the idea.",
-  video: "Write a short video script about the idea, with a hook, the main part and an ending.",
-  product: "Write an honest product description. Do not invent features, prices or guarantees.",
-  business: "Suggest 3 realistic business ideas. Do not promise earnings.",
+  social: "Write a short ready-to-post advertisement for the product, ending with an invitation to order by message.",
+  video: "Write a short selling video script (about 30 seconds) for the product, with a hook, the main part and an ending.",
+  product: "Write a clear and honest product description for an online seller.",
+  reply: "You help a seller answer a customer. Write only the polite, short reply the seller can send. Do not promise stock, delivery, discounts or returns unless the seller said so.",
   translation: "Translate the text. If it is in English, translate it into Arabic, otherwise into English."
 };
 const LANGS = { en: "English", ary: "Moroccan Darija written in Arabic script", ar: "Modern Standard Arabic", fr: "French" };
