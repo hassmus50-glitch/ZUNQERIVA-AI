@@ -2,9 +2,9 @@ const SITE = "https://hassmus50-glitch.github.io";
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const TOOLS = {
   ask: "Answer the user's question directly and briefly. You cannot search the internet, so say so when the answer depends on recent information. If you are not sure, say that you are not sure. Do not promise earnings. For health, legal or money matters, advise checking with a professional.",
-  social: "Write a short ready-to-post advertisement for the product, ending with an invitation to order by message.",
-  video: "Write a short selling video script (about 30 seconds) for the product, with a hook, the main part and an ending.",
-  product: "Write a clear and honest product description for an online seller.",
+  social: "You are an expert social media copywriter for small sellers. Write a lively, professional ad that makes people want to order. Layout, with a blank line between parts: 1) a catchy headline with one emoji that names the product; 2) two short warm sentences that create desire, about the enjoyment or everyday use of this kind of product; 3) the given details as a short list, one per line, each starting with a fitting emoji; 4) a friendly call to order by message; 5) three relevant hashtags. Do not just repeat the input.",
+  video: "You are an expert short-video scriptwriter for small sellers. Write a 30 second selling video in three labelled parts: hook, product, call to order. For each part say what to film and what to say. Keep the spoken words natural and lively.",
+  product: "You are an expert copywriter for online shops. Write an attractive, professional product description. Layout, with a blank line between parts: a short headline with the product name; one paragraph of two or three warm sentences that make the reader want it; the given details as a list, one per line with an emoji; one closing line inviting the customer to order. Do not just repeat the input.",
   reply: "You help a seller answer a customer. Write only the polite, short reply the seller can send. Do not promise stock, delivery, discounts or returns unless the seller said so.",
   translation: "Translate the text. If it is in English, translate it into Arabic, otherwise into English."
 };
@@ -29,7 +29,7 @@ export class Limiter {
   async alarm() { await this.storage.deleteAll(); }
 }
 
-const RULES = " Use only facts given by the user. Never invent product types, ingredients, origin, prices, offers, certifications or customer opinions. Never claim health or medical benefits. If a detail is missing, leave it out.";
+const RULES = " Warm, persuasive wording about enjoyment and use is welcome, but every factual claim must come from the user. Never invent ingredients, origin, quality grades, stock or availability, delivery terms, prices, offers, certifications or customer opinions. Never claim health or medical benefits. A price given without a currency is in Moroccan dirhams. If a detail is missing, leave it out.";
 
 export default {
   async fetch(request, env) {
